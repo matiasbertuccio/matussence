@@ -16,6 +16,7 @@
       --text-muted: #737373;
       --border: #e5e5e5;
       --tag-bg: #f5f5f5;
+      --status: #15803d;
     }
 
     @media (prefers-color-scheme: dark) {
@@ -26,6 +27,7 @@
         --text-muted: #a3a3a3;
         --border: #262626;
         --tag-bg: #171717;
+        --status: #4ade80;
       }
     }
 
@@ -42,6 +44,10 @@
     @media (prefers-reduced-motion: reduce) {
       html {
         scroll-behavior: auto;
+      }
+
+      .status-dot {
+        animation: none;
       }
     }
 
@@ -200,6 +206,162 @@
       margin-bottom: 1.75rem;
     }
 
+    .about-content {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+      font-size: 0.92rem;
+    }
+
+    .about-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .about-title {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    .about-text {
+      font-size: 0.88rem;
+      color: var(--text-body);
+      line-height: 1.75;
+    }
+
+    .about-intro {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      padding-left: 1.25rem;
+      border-left: 2px solid var(--border);
+    }
+
+    .about-intro .about-text:first-child {
+      font-size: 1rem;
+      color: var(--text-main);
+      line-height: 1.7;
+    }
+
+    .about-subtitle {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.5;
+      margin-top: 0.15rem;
+    }
+
+    .about-details {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .about-date {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      width: fit-content;
+      padding: 0.22rem 0.6rem;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--status);
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      border-radius: 0.375rem;
+    }
+
+    .status-dot {
+      width: 0.45rem;
+      height: 0.45rem;
+      border-radius: 50%;
+      background: var(--status);
+      flex-shrink: 0;
+      animation: status-pulse 1.6s ease-in-out infinite;
+    }
+
+    @keyframes status-pulse {
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.35;
+      }
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.3rem 0.65rem;
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      border-radius: 0.375rem;
+      line-height: 1.4;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .tag:hover {
+      color: var(--text-main);
+      border-color: var(--text-muted);
+    }
+
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-main);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      margin-top: 0.25rem;
+      width: fit-content;
+    }
+
+    .text-link:hover,
+    .text-link:focus-visible {
+      color: var(--text-muted);
+    }
+
+    .text-link:focus-visible {
+      outline: 2px solid var(--text-muted);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .text-link svg {
+      width: 0.8rem;
+      height: 0.8rem;
+      flex-shrink: 0;
+    }
+
     .sr-only {
       position: absolute;
       width: 1px;
@@ -282,6 +444,64 @@
         </div>
       </div>
     </header>
+
+    <section id="about" class="section" aria-labelledby="about-label">
+      <h2 id="about-label" class="section-label">About</h2>
+      <div class="about-content">
+        <div class="about-intro">
+          <p class="about-text">Empecé a programar por curiosidad en 2016 después de haber visto un video de Nate Gentile y tener interés por cómo funcionan los programas que están dentro de las computadoras.</p>
+          <p class="about-text">Me especializo en el Back-End con Python, FastAPI y PostgreSQL, aplicando buenas prácticas de desarrollo, diseño de bases de datos y documentación de APIs mediante Swagger/OpenAPI.</p>
+          <p class="about-text">Me gustaría poder formar parte de un equipo de trabajo donde pueda colaborar con mis compañeros para crear software de calidad.</p>
+        </div>
+
+        <div class="about-group">
+          <h3 class="about-title">Tecnologías Principales</h3>
+          <ul class="tag-list" aria-label="Tecnologías Principales">
+            <li class="tag">Python</li>
+            <li class="tag">FastAPI</li>
+            <li class="tag">Swagger/OpenAPI</li>
+            <li class="tag">SQL</li>
+            <li class="tag">PostgreSQL</li>
+            <li class="tag">MongoDB</li>
+          </ul>
+        </div>
+
+        <div class="about-group">
+          <h3 class="about-title">Otras Tecnologías</h3>
+          <ul class="tag-list" aria-label="Otras Tecnologías">
+            <li class="tag">Java</li>
+            <li class="tag">Spring Boot</li>
+            <li class="tag">TypeScript</li>
+            <li class="tag">React</li>
+          </ul>
+        </div>
+
+        <div class="about-group">
+          <h3 class="about-title">Herramientas</h3>
+          <ul class="tag-list" aria-label="Herramientas">
+            <li class="tag">Git</li>
+            <li class="tag">GitHub</li>
+            <li class="tag">Docker</li>
+            <li class="tag">OpenCode</li>
+          </ul>
+        </div>
+
+        <div class="about-group">
+          <h3 class="about-title">Educación</h3>
+          <p class="about-subtitle">Técnico Superior en Desarrollo de Software</p>
+          <div class="about-details">
+            <p>Instituto de Formación Técnica Superior N.° 4</p>
+            <p>CABA, Argentina</p>
+            <p class="about-date">Mar 2022 — Dic 2024 <span class="status-badge"><span class="status-dot" aria-hidden="true"></span>Graduado</span></p>
+            <p>Promedio: 8,39</p>
+          </div>
+          <a class="text-link" href="https://sisfet-firma.educacion.gob.ar/d/1086396jHnSlLeUif3yIEST" target="_blank" rel="noopener noreferrer">
+            <span>Título Legalizado</span>
+            <svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+          </a>
+        </div>
+      </div>
+    </section>
   </main>
 </body>
 </html>
